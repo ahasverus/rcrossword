@@ -57,11 +57,8 @@ plot_crossword <- function(
   suffix <- ifelse(solution, "full", "empty")
 
   ggplot2::ggsave(
-    file.path(
-      "outputs",
-      paste0("grid_", grid_id),
-      paste0("grid_", grid_id, "-", suffix, ".png")
-    ),
+    filename = paste0("grid_", grid_id, "-", suffix, ".png"),
+    path = file.path("outputs", paste0("grid_", grid_id)),
     plot = g1,
     units = "cm",
     height = 12,
