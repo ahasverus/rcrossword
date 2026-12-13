@@ -1,0 +1,196 @@
+---
+format:
+  pdf:
+    documentclass: article
+    papersize: a4
+    geometry:
+      - top=1.2cm
+      - bottom=1.2cm
+      - left=1.3cm
+      - right=1.3cm
+    pdf-engine: xelatex
+    include-in-header:
+      text: |
+        \usepackage{float}
+        \usepackage{array}
+        \usepackage{booktabs}
+        \pagestyle{empty}
+execute:
+  echo: false
+  warning: false
+  message: false
+params:
+  grid_id: "999999"
+  title: "Crossword Puzzle 999999"
+  clues: "Clues"
+  across: "Across clues"
+  down: "Down clues"
+  answers: "Answers"
+---
+
+```{r}
+#| label: setup
+
+devtools::load_all()
+```
+
+```{r}
+#| label: "import-data"
+
+x <- load_grid(params$grid_id)
+
+# Prepare clues
+clues <- attr(x, "clues") |>
+  dplyr::ungroup() |>
+  dplyr::arrange(n, i, j)
+
+across <- clues |>
+  dplyr::filter(dir == "across") |>
+  dplyr::arrange(n)
+
+down <- clues |>
+  dplyr::filter(dir == "down") |>
+  dplyr::arrange(n)
+```
+
+\vspace*{1cm}
+
+<!-- \shortstack{ÇA CASE PAS 3 PATTES \\[0.2cm] À 2 CANARDS} -->
+
+```{r}
+#| results: asis
+
+cat("\\begin{center}")
+cat("{\\LARGE\\bfseries", params$title, "}")
+cat("\\end{center}")
+```
+
+\vspace{3cm}
+
+```{r}
+#| results: asis
+
+img <- file.path(
+  "outputs",
+  paste0("grid_", params$grid_id),
+  paste0("grid_", params$grid_id, "-empty.png")
+)
+
+cat(
+  paste0(
+    "![](",
+    img,
+    "){width=100% fig-align=\"center\"}"
+  )
+)
+```
+
+
+\newpage{}
+
+
+```{r}
+#| results: asis
+
+cat("\\begin{center}")
+cat("{\\Large\\bfseries ", params$clues, "}")
+cat("\\end{center}")
+```
+
+
+\vspace{1cm}
+
+
+```{r}
+#| label: crossword-clues
+#| results: asis
+
+cat("\\noindent\\textbf{", params$across, "}\\par\n")
+cat(format_clues(across))
+
+cat("\\par\\vspace{0.5cm}\n")
+
+cat("\\noindent\\textbf{", params$down, "}\\par\n")
+cat(format_clues(down))
+
+cat("\\par\n")
+```
+
+
+<!-- 
+```{r}
+#| results: asis
+
+# alternative_clues <- replace_def(x)
+#
+# if (nrow(alternative_clues) > 0) {
+#   cat("\\newpage\n")
+#   cat("\\begin{center}")
+#   cat("{\\Large\\bfseries SUPPLÉMENT AUX CASES OÙ...}")
+#   cat("\\end{center}")
+#   cat("\\vspace{1cm}")
+# 
+#   alternative_clues <- alternative_clues |>
+#     dplyr::left_join(
+#       attr(x, "clues") |>
+#         dplyr::select(word, n, dir),
+#       by = c("Word" = "word")
+#     ) |>
+#     dplyr::distinct(n, dir, .keep_all = TRUE)
+# 
+#   across_alt <- alternative_clues |>
+#     dplyr::filter(dir == "across") |>
+#     dplyr::arrange(n)
+# 
+#   down_alt <- alternative_clues |>
+#     dplyr::filter(dir == "down") |>
+#     dplyr::arrange(n)
+# 
+#   cat("\\noindent\\textbf{HORIZONTAL}\\par\n")
+#   cat(format_clues(across_alt))
+#   cat("\\par\\vspace{0.5cm}\n")
+# 
+#   cat("\\noindent\\textbf{VERTICAL}\\par\n")
+#   cat(format_clues(down_alt))
+#   cat("\\par\n")
+# }
+``` 
+-->
+
+
+
+\newpage{}
+
+
+\vspace*{1cm}
+
+
+```{r}
+#| results: asis
+
+cat("\\begin{center}")
+cat("{\\Large\\bfseries ", params$answers, "}")
+cat("\\end{center}")
+```
+
+
+\vspace{3cm}
+
+
+```{r}
+#| results: asis
+
+img <- file.path(
+  "outputs",
+  paste0("grid_", params$grid_id),
+  paste0("grid_", params$grid_id, "-full.png")
+)
+
+cat(
+  paste0(
+    "![](",
+    img,
+    "){width=100% fig-align=\"center\"}"
+  )
+)
+```

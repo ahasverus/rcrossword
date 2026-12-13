@@ -1,0 +1,33 @@
+Package: rcrossword
+Type: Package
+Title: The Title of the Project
+Version: 0.0.0.9000
+Authors@R: c(
+    person(given   = "Nicolas",
+           family  = "Casajus",
+           role    = c("aut", "cre", "cph"),
+           email   = "nicolas.casajus@fondationbiodiversite.fr",
+           comment = c(ORCID = "0000-0002-5537-5294")))
+Description: A paragraph providing a full description of the project (on 
+    several lines...)
+URL: https://github.com/ahasverus/rcrossword
+BugReports: https://github.com/ahasverus/rcrossword/issues
+License: MIT + file LICENSE
+Imports: 
+    devtools,
+    dplyr,
+    ggplot2,
+    here,
+    knitr,
+    pak,
+    quarto,
+    readxl,
+    rmarkdown,
+    stringr,
+    worrrd
+Remotes: 
+    ahasverus/worrrd
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.2
+SystemRequirements: Quarto CLI (>= 1.6.0)
