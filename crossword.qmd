@@ -76,13 +76,18 @@ img <- file.path(
   paste0("grid_", params$grid_id, "-empty.png")
 )
 
-cat(
-  paste0(
-    "![](",
-    img,
-    "){width=100% fig-align=\"center\"}"
-  )
-)
+cat(sprintf(
+  "\\includegraphics[width=\\linewidth]{\\detokenize{%s}}",
+  img
+))
+
+# cat(
+#   paste0(
+#     "![](",
+#     img,
+#     "){width=100% fig-align=\"center\"}"
+#   )
+# )
 ```
 
 
@@ -186,11 +191,8 @@ img <- file.path(
   paste0("grid_", params$grid_id, "-full.png")
 )
 
-cat(
-  paste0(
-    "![](",
-    img,
-    "){width=100% fig-align=\"center\"}"
-  )
-)
+cat(sprintf(
+  "\\includegraphics[width=\\linewidth]{\\detokenize{%s}}",
+  img
+))
 ```

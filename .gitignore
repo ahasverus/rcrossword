@@ -28,7 +28,8 @@ docs/
 # Quarto / R Markdown cache ----
 *_cache/
 *_files/
-.quarto/
+/.quarto/
+**/*.quarto_ipynb
 
 # R Environment Variables ----
 .Renviron
