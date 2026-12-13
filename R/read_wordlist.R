@@ -1,5 +1,6 @@
 read_wordlist <- function(file) {
-  readxl::read_xlsx(file) |>
+  # data <- readxl::read_xlsx(file)
+  read.csv2(file) |>
     as.data.frame() |>
     dplyr::mutate(
       dplyr::across(

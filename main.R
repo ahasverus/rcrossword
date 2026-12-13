@@ -9,7 +9,7 @@ pak::local_install_deps()
 devtools::load_all()
 
 # Grid number ----
-grid_id <- "202612"
+grid_id <- "202701"
 
 # Create directory ----
 dir.create(
@@ -19,17 +19,19 @@ dir.create(
 )
 
 # Import words and clues -----
-words <- read_wordlist(here::here(
-  "data",
-  paste0("wordlist_", grid_id, ".xlsx")
-))
+words <- read_wordlist(
+  here::here(
+    "data",
+    paste0("wordlist_", grid_id, ".csv")
+  )
+)
 
 # Generate grid ----
 cross_grid <- worrrd::crossword(
   words = words[["Word"]],
   clues = words[["Clue"]],
-  r = 52,
-  c = 52
+  r = 40,
+  c = 40
 )
 
 # Save grid matrix ----
@@ -41,7 +43,7 @@ plot_crossword(x = cross_grid, solution = TRUE, grid = grid_id)
 
 # Generate PDF ----
 quarto::quarto_render(
-  input = "_crossword.qmd",
+  input = "crossword.qmd",
   output_file = paste0("crossword_", grid_id, ".pdf"),
   execute_params = list(
     grid_id = grid_id,
