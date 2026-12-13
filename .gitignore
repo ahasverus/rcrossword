@@ -40,4 +40,4 @@ README.html
 man/
 .Rbuildignore
 NAMESPACE
-outputs/
+# outputs/
